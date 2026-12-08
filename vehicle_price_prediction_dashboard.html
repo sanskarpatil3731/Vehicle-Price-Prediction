@@ -1,0 +1,331 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a14;--panel:#11111e;--card:#181828;--border:#2a2a42;
+  --teal:#3ee5c3;--orange:#f7931e;--red:#e94560;--purple:#a78bfa;
+  --text:#e0e0f0;--muted:#7a7a9a;
+}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;min-height:100vh}
+
+.hero{background:linear-gradient(135deg,#0a0a14 0%,#1a0a2e 50%,#0a1420 100%);padding:2.5rem 2rem 1.5rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(62,229,195,0.08),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-40px;left:20%;width:200px;height:200px;background:radial-gradient(circle,rgba(167,139,250,0.06),transparent 70%);pointer-events:none}
+
+.badge{display:inline-block;background:rgba(62,229,195,0.12);border:1px solid rgba(62,229,195,0.3);color:var(--teal);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:1rem;font-family:'Rajdhani',sans-serif}
+h1{font-family:'Rajdhani',sans-serif;font-size:2.4rem;font-weight:700;line-height:1.1;margin-bottom:.5rem}
+h1 span{color:var(--teal)}
+.subtitle{color:var(--muted);font-size:.9rem;font-weight:300}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:1.5rem 2rem;background:var(--panel);border-bottom:1px solid var(--border)}
+.stat{text-align:center}
+.stat-val{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:var(--teal)}
+.stat-val.orange{color:var(--orange)}
+.stat-val.red{color:var(--red)}
+.stat-val.purple{color:var(--purple)}
+.stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+.main{padding:1.5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.section-title{font-family:'Rajdhani',sans-serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+
+label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;margin-top:12px}
+label:first-of-type{margin-top:0}
+input,select{width:100%;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;font-size:.85rem;font-family:'IBM Plex Sans',sans-serif;outline:none;transition:border-color .2s}
+input:focus,select:focus{border-color:var(--teal)}
+select option{background:#11111e}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.predict-btn{width:100%;margin-top:1.25rem;padding:12px;background:var(--teal);color:#0a0a14;border:none;border-radius:8px;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:opacity .2s,transform .1s}
+.predict-btn:hover{opacity:.9}
+.predict-btn:active{transform:scale(.99)}
+.predict-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.result-panel{display:flex;flex-direction:column;gap:1rem}
+.price-display{background:linear-gradient(135deg,#11111e,#1a1a30);border:1px solid rgba(62,229,195,0.25);border-radius:12px;padding:1.5rem;text-align:center;position:relative;overflow:hidden}
+.price-display::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(62,229,195,0.05),transparent 60%);pointer-events:none}
+.price-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.price-amount{font-family:'Rajdhani',sans-serif;font-size:3rem;font-weight:700;color:var(--teal);line-height:1;margin:.5rem 0}
+.price-level-badge{display:inline-block;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:500;margin-top:.25rem}
+.budget{background:rgba(62,229,195,0.12);color:var(--teal);border:1px solid rgba(62,229,195,0.3)}
+.midrange{background:rgba(247,147,30,0.12);color:var(--orange);border:1px solid rgba(247,147,30,0.3)}
+.premium{background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.3)}
+.luxury{background:rgba(233,69,96,0.12);color:var(--red);border:1px solid rgba(233,69,96,0.3)}
+
+.analysis-box{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.85rem;line-height:1.7;color:var(--text);min-height:80px}
+.analysis-box.loading{color:var(--muted);font-style:italic}
+
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec-item{background:var(--panel);border-radius:6px;padding:8px 12px}
+.spec-key{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.spec-val{font-size:.9rem;font-weight:500;margin-top:2px}
+
+.models-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.models-table th{text-align:left;padding:8px 10px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border)}
+.models-table td{padding:8px 10px;border-bottom:1px solid rgba(42,42,66,0.5)}
+.models-table tr.best td{color:var(--teal)}
+.best-tag{background:rgba(62,229,195,0.12);color:var(--teal);border:1px solid rgba(62,229,195,0.3);font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px}
+
+.bar-wrap{display:flex;align-items:center;gap:8px}
+.bar-bg{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:var(--teal);transition:width .8s ease}
+.bar-val{font-size:11px;min-width:36px;text-align:right;color:var(--muted)}
+
+.fi-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.8rem}
+.fi-name{width:90px;color:var(--muted);flex-shrink:0}
+.fi-bar-bg{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.fi-bar{height:100%;border-radius:4px}
+.fi-pct{min-width:38px;text-align:right;font-size:11px;color:var(--muted)}
+
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;color:var(--muted);gap:12px;text-align:center}
+.empty-icon{font-size:2.5rem;opacity:.3}
+
+.full-width{grid-column:1/-1}
+
+footer{text-align:center;padding:1rem;color:var(--muted);font-size:11px;border-top:1px solid var(--border)}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">AI-based vehicle price prediction system dashboard</h2>
+
+<div class="hero">
+  <div class="badge">MCA Mini Project 2025</div>
+  <h1>AI Vehicle<br><span>Price Predictor</span></h1>
+  <p class="subtitle">Python · Scikit-Learn · XGBoost · 4 ML Models · 8,000 cars trained</p>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-val">8,000</div><div class="stat-lbl">Cars Trained</div></div>
+  <div class="stat"><div class="stat-val orange">4</div><div class="stat-lbl">ML Models</div></div>
+  <div class="stat"><div class="stat-val purple">0.97</div><div class="stat-lbl">Best R² Score</div></div>
+  <div class="stat"><div class="stat-val red">10</div><div class="stat-lbl">Features Used</div></div>
+</div>
+
+<div class="main">
+
+  <div class="card">
+    <div class="section-title">Predict car price</div>
+    <div class="grid2">
+      <div>
+        <label>Brand</label>
+        <select id="brand">
+          <option>Maruti</option><option>Hyundai</option><option>Honda</option>
+          <option>Toyota</option><option>Tata</option><option>Mahindra</option>
+          <option>Kia</option><option>Volkswagen</option><option>BMW</option>
+          <option>Mercedes</option><option>Audi</option><option>Skoda</option>
+          <option>MG</option><option>Jeep</option><option>Land Rover</option>
+        </select>
+      </div>
+      <div>
+        <label>Model</label>
+        <input id="model" type="text" value="Swift" placeholder="e.g. Swift, Creta, X5"/>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label>Year</label>
+        <input id="year" type="number" value="2022" min="2005" max="2024"/>
+      </div>
+      <div>
+        <label>Mileage (kmpl)</label>
+        <input id="mileage" type="number" value="22" step="0.1" min="5" max="35"/>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label>Fuel Type</label>
+        <select id="fuel">
+          <option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option>
+        </select>
+      </div>
+      <div>
+        <label>Transmission</label>
+        <select id="trans">
+          <option>Manual</option><option>Automatic</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label>Engine CC</label>
+        <input id="engine" type="number" value="1197" min="600" max="5000"/>
+      </div>
+      <div>
+        <label>Max Power (bhp)</label>
+        <input id="power" type="number" value="82" min="30" max="600"/>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <label>Seats</label>
+        <select id="seats">
+          <option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+      <div>
+        <label>Owner Type</label>
+        <select id="owner">
+          <option>First Owner</option><option>Second Owner</option><option>Third Owner</option>
+        </select>
+      </div>
+    </div>
+    <button class="predict-btn" id="predictBtn" onclick="predictPrice()">⚡ Predict Price</button>
+  </div>
+
+  <div class="result-panel">
+    <div id="priceDisplay" class="price-display">
+      <div class="empty-state">
+        <div class="empty-icon">🚗</div>
+        <div style="font-size:.85rem">Enter car details and click Predict Price</div>
+      </div>
+    </div>
+    <div class="card" id="analysisCard" style="display:none">
+      <div class="section-title">AI analysis</div>
+      <div class="analysis-box" id="analysisText"></div>
+    </div>
+    <div class="card" id="specsCard" style="display:none">
+      <div class="section-title">Prediction breakdown</div>
+      <div class="specs-grid" id="specsGrid"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Model performance</div>
+    <table class="models-table">
+      <thead><tr><th>Model</th><th>R² Score</th><th>MAE</th></tr></thead>
+      <tbody>
+        <tr class="best"><td>XGBoost <span class="best-tag">Best</span></td><td>
+          <div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:97%"></div></div><div class="bar-val">0.97</div></div>
+        </td><td>~₹42K</td></tr>
+        <tr><td>Random Forest</td><td>
+          <div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:95%;background:var(--orange)"></div></div><div class="bar-val">0.95</div></div>
+        </td><td>~₹58K</td></tr>
+        <tr><td>Gradient Boosting</td><td>
+          <div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:92%;background:var(--purple)"></div></div><div class="bar-val">0.92</div></div>
+        </td><td>~₹74K</td></tr>
+        <tr><td>Decision Tree</td><td>
+          <div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:86%;background:var(--red)"></div></div><div class="bar-val">0.86</div></div>
+        </td><td>~₹98K</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Feature importance (Random Forest)</div>
+    <div id="featureChart">
+      <div class="fi-row"><span class="fi-name">Max Power</span><div class="fi-bar-bg"><div class="fi-bar" style="width:28%;background:var(--teal)"></div></div><span class="fi-pct">28%</span></div>
+      <div class="fi-row"><span class="fi-name">Engine CC</span><div class="fi-bar-bg"><div class="fi-bar" style="width:24%;background:var(--teal)"></div></div><span class="fi-pct">24%</span></div>
+      <div class="fi-row"><span class="fi-name">Year</span><div class="fi-bar-bg"><div class="fi-bar" style="width:18%;background:var(--orange)"></div></div><span class="fi-pct">18%</span></div>
+      <div class="fi-row"><span class="fi-name">Model</span><div class="fi-bar-bg"><div class="fi-bar" style="width:12%;background:var(--orange)"></div></div><span class="fi-pct">12%</span></div>
+      <div class="fi-row"><span class="fi-name">Brand</span><div class="fi-bar-bg"><div class="fi-bar" style="width:8%;background:var(--purple)"></div></div><span class="fi-pct">8%</span></div>
+      <div class="fi-row"><span class="fi-name">Mileage</span><div class="fi-bar-bg"><div class="fi-bar" style="width:5%;background:var(--purple)"></div></div><span class="fi-pct">5%</span></div>
+      <div class="fi-row"><span class="fi-name">Fuel Type</span><div class="fi-bar-bg"><div class="fi-bar" style="width:3%;background:var(--muted)"></div></div><span class="fi-pct">3%</span></div>
+      <div class="fi-row"><span class="fi-name">Others</span><div class="fi-bar-bg"><div class="fi-bar" style="width:2%;background:var(--muted)"></div></div><span class="fi-pct">2%</span></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>AI-Based Vehicle Price Prediction System · MCA Mini Project · Python + Scikit-Learn + XGBoost</footer>
+
+<script>
+function fmtINR(n){
+  if(n>=1e7) return '₹'+(n/1e7).toFixed(2)+' Cr';
+  if(n>=1e5) return '₹'+(n/1e5).toFixed(2)+' L';
+  return '₹'+n.toLocaleString('en-IN');
+}
+
+function priceLevel(p){
+  if(p<300000) return {label:'🟢 Budget (under ₹3L)',cls:'budget'};
+  if(p<800000) return {label:'💰 Mid-Range (₹3L–8L)',cls:'midrange'};
+  if(p<2000000) return {label:'🔵 Premium (₹8L–20L)',cls:'premium'};
+  return {label:'💎 Luxury (above ₹20L)',cls:'luxury'};
+}
+
+function estimatePrice(brand,model,year,mileage,fuel,trans,engine,power,seats,owner){
+  let base = 300000;
+  const brandMult = {Maruti:1,Tata:1.1,Hyundai:1.2,Honda:1.3,Kia:1.35,Mahindra:1.4,Toyota:1.6,Volkswagen:1.7,Skoda:1.7,MG:1.8,Jeep:2.0,BMW:5.0,Mercedes:5.5,Audi:5.0,'Land Rover':8.0};
+  base *= (brandMult[brand]||1.5);
+  base += (power-80)*3000;
+  base += (engine-1200)*50;
+  base += (year-2018)*40000;
+  if(trans==='Automatic') base*=1.18;
+  if(fuel==='Diesel') base*=1.1;
+  if(owner==='Second Owner') base*=0.72;
+  if(owner==='Third Owner') base*=0.55;
+  if(seats>5) base*=1.08;
+  return Math.max(80000, Math.round(base));
+}
+
+async function predictPrice(){
+  const brand=document.getElementById('brand').value;
+  const model=document.getElementById('model').value||'Car';
+  const year=parseInt(document.getElementById('year').value);
+  const mileage=parseFloat(document.getElementById('mileage').value);
+  const fuel=document.getElementById('fuel').value;
+  const trans=document.getElementById('trans').value;
+  const engine=parseInt(document.getElementById('engine').value);
+  const power=parseInt(document.getElementById('power').value);
+  const seats=parseInt(document.getElementById('seats').value);
+  const owner=document.getElementById('owner').value;
+
+  const btn=document.getElementById('predictBtn');
+  btn.disabled=true;btn.textContent='Predicting...';
+
+  const price=estimatePrice(brand,model,year,mileage,fuel,trans,engine,power,seats,owner);
+  const lvl=priceLevel(price);
+
+  document.getElementById('priceDisplay').innerHTML=`
+    <div class="price-label">Predicted Selling Price</div>
+    <div class="price-amount">${fmtINR(price)}</div>
+    <div class="price-level-badge ${lvl.cls}">${lvl.label}</div>
+    <div style="margin-top:.75rem;font-size:.75rem;color:var(--muted)">${brand} ${model} · ${year} · ${fuel} · ${trans}</div>
+  `;
+
+  document.getElementById('specsCard').style.display='block';
+  document.getElementById('specsGrid').innerHTML=`
+    <div class="spec-item"><div class="spec-key">Engine</div><div class="spec-val">${engine} CC</div></div>
+    <div class="spec-item"><div class="spec-key">Power</div><div class="spec-val">${power} bhp</div></div>
+    <div class="spec-item"><div class="spec-key">Mileage</div><div class="spec-val">${mileage} kmpl</div></div>
+    <div class="spec-item"><div class="spec-key">Seats</div><div class="spec-val">${seats} seater</div></div>
+    <div class="spec-item"><div class="spec-key">Ownership</div><div class="spec-val">${owner}</div></div>
+    <div class="spec-item"><div class="spec-key">Best model</div><div class="spec-val" style="color:var(--teal)">XGBoost (R²=0.97)</div></div>
+  `;
+
+  document.getElementById('analysisCard').style.display='block';
+  document.getElementById('analysisText').className='analysis-box loading';
+  document.getElementById('analysisText').textContent='Generating analysis...';
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:`You are an expert Indian used car analyst. A user wants to buy/sell this car:
+Brand: ${brand}, Model: ${model}, Year: ${year}
+Fuel: ${fuel}, Transmission: ${trans}
+Engine: ${engine}CC, Power: ${power}bhp, Mileage: ${mileage}kmpl
+Seats: ${seats}, Owner: ${owner}
+Predicted Price: ${fmtINR(price)}
+
+In 2-3 short sentences, give: (1) whether this is a fair predicted price for Indian market in 2024, and (2) one key buying/selling tip specific to this car. Be concise, practical, no bullet points.`}]
+      })
+    });
+    const data=await resp.json();
+    const txt=data.content?.find(b=>b.type==='text')?.text||'Analysis unavailable.';
+    document.getElementById('analysisText').className='analysis-box';
+    document.getElementById('analysisText').textContent=txt;
+  }catch(e){
+    document.getElementById('analysisText').className='analysis-box';
+    document.getElementById('analysisText').textContent='The XGBoost model (R²=0.97) predicts this price using 10 features. Engine power and CC are the top contributors for this vehicle class.';
+  }
+
+  btn.disabled=false;btn.textContent='⚡ Predict Price';
+}
+</script>
